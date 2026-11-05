@@ -18,6 +18,7 @@ import MarketContextCard from "@/components/dashboard/MarketContextCard";
 import MoversPanel from "@/components/dashboard/MoversPanel";
 import FlowFactorsPanel from "@/components/dashboard/FlowFactorsPanel";
 import RiskPanel from "@/components/dashboard/RiskPanel";
+import OpenPositionsPanel from "@/components/dashboard/OpenPositionsPanel";
 import RadarPanel from "@/components/dashboard/RadarPanel";
 import { useRiskGuard } from "@/hooks/useRiskGuard";
 import { base44 } from "@/api/base44Client";
@@ -298,6 +299,8 @@ export default function Dashboard() {
             onSelectSymbol={(symbol) => navigate(createPageUrl("PairDetail") + `?symbol=${symbol}&exchange=${exchange}`)} />
           <LiquidationPanel liq={liq} exchange={exchange} />
           <RiskPanel risk={risk} item={topPair} />
+          <OpenPositionsPanel
+            onSelectSymbol={(symbol) => navigate(createPageUrl("PairDetail") + `?symbol=${symbol}&exchange=${exchange}`)} />
           {topPair &&
             <>
               <TopSignalCard item={topPair} />
